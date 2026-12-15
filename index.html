@@ -197,6 +197,16 @@
         }
         .project h3 { margin-bottom: 6px; }
         .project p { color: var(--muted); max-width: 58ch; }
+        .project-featured { grid-template-columns: 1fr; border-color: var(--accent); border-width: 2px; }
+        .project-featured h3 { font-size: 1.5rem; }
+        .project-featured p { max-width: 68ch; }
+        .eco-points { list-style: none; margin: 18px 0; display: grid; gap: 10px; max-width: 72ch; }
+        .eco-points li { padding-left: 18px; position: relative; color: var(--muted); }
+        .eco-points li::before { content: ''; position: absolute; left: 0; top: .7em; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+        .eco-points strong { color: var(--ink); }
+        .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+        .chips li { font-size: .88rem; font-weight: 500; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+        .project-actions { display: flex; flex-wrap: wrap; gap: 12px; }
         .tag { display: inline-block; font-size: .85rem; font-weight: 600; color: var(--accent); background: var(--accent-tint); padding: 2px 10px; border-radius: 999px; margin-bottom: 10px; }
 
         /* Veille */
@@ -226,6 +236,42 @@
         .form-note { font-size: .9rem; color: var(--muted); margin-top: 12px; }
 
         footer { padding: 32px 0 40px; color: var(--muted); font-size: .95rem; border-top: 1px solid var(--line); }
+
+        /* --- Contenu enrichi --- */
+        .hero .status { display:inline-flex; align-items:center; gap:10px; font-size:.95rem; font-weight:600; color: var(--ink); background: var(--accent-tint); padding:6px 14px; border-radius:999px; margin-bottom:20px; max-width:none !important; }
+        .hero .status .dot { width:9px; height:9px; border-radius:50%; background:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,.2); }
+        .hero-facts { list-style:none; display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:28px; color: var(--muted); font-size:.95rem; }
+        .hero-facts strong { color: var(--ink); }
+        .about-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; margin-top:32px; }
+        .about-card { background: var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px; }
+        .about-card h3 { margin-bottom:14px; }
+        .plain { list-style:none; display:flex; flex-direction:column; gap:8px; }
+        .plain li { display:flex; justify-content:space-between; align-items:baseline; gap:4px 12px; flex-wrap:wrap; }
+        .plain li .muted { font-size:.92rem; }
+        .muted { color: var(--muted); }
+        .timeline { list-style:none; position:relative; padding-left:28px; display:flex; flex-direction:column; gap:28px; }
+        .timeline::before { content:''; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background: var(--line); }
+        .timeline > li { position:relative; display:grid; grid-template-columns:140px 1fr; gap:20px; }
+        .timeline > li::before { content:''; position:absolute; left:-27px; top:6px; width:14px; height:14px; border-radius:50%; background: var(--bg); border:3px solid var(--accent); }
+        .timeline time { font-weight:600; color: var(--accent); }
+        .timeline h3 { margin-bottom:2px; }
+        .timeline p + p { margin-top:6px; }
+        .skills { grid-template-columns: repeat(2, 1fr) !important; }
+        .skill:nth-child(3) { border-left:0 !important; }
+        .skill:nth-child(n+3) { border-top:1px solid var(--line); }
+        .skill .chips { margin:14px 0 0; }
+        .project-wide { grid-template-columns:1fr; }
+        .projects-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; }
+        .projects-grid .project { grid-template-columns:1fr; align-content:space-between; }
+        .projects-grid .project .btn { justify-self:start; }
+        .section-intro { color: var(--muted); margin:-16px 0 28px; max-width:62ch; }
+        .watch + .watch { margin-top:36px; padding-top:36px; border-top:1px solid var(--line); }
+        .watch p + p { margin-top:-4px; }
+        @media (max-width: 900px) {
+            .about-grid, .projects-grid, .skills { grid-template-columns:1fr !important; }
+            .skill:nth-child(n+2) { border-top:1px solid var(--line); }
+            .timeline > li { grid-template-columns:1fr; gap:4px; }
+        }
 
         /* ---------- Tablette / mobile ---------- */
         @media (max-width: 1080px) {
@@ -285,10 +331,12 @@
             <ul class="menu">
                 <li><a href="#accueil">Accueil</a></li>
                 <li><a href="#qui-suis-je">Moi</a></li>
-                <li><a href="#cv">CV</a></li>
+                <li><a href="#parcours">Parcours</a></li>
                 <li><a href="#competences">Compétences</a></li>
                 <li><a href="#realisations">Réalisations</a></li>
+                <li><a href="#experiences">Expériences</a></li>
                 <li><a href="#veille">Veille</a></li>
+                <li><a href="#cv">CV</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
@@ -318,12 +366,18 @@
             <section id="accueil" class="hero">
                 <div class="hero-grid">
                     <div>
+                        <p class="status"><span class="dot" aria-hidden="true"></span>Recherche un stage du 11 janvier au 12 février 2027</p>
                         <h1>Salut, je suis Nassim LTIFI</h1>
                         <p>Étudiant en BTS SIO. Bienvenue sur mon portfolio professionnel dédié aux solutions informatiques et aux infrastructures.</p>
                         <div class="hero-actions">
                             <a href="#realisations" class="btn">Voir mes travaux</a>
                             <a href="#cv" class="btn btn-ghost">Télécharger mon CV</a>
                         </div>
+                        <ul class="hero-facts">
+                            <li><strong>BTS SIO</strong> option SISR, 2e année</li>
+                            <li><strong>Lycée Saint-Michel</strong>, Annecy</li>
+                            <li><strong>La Roche-sur-Foron</strong>, permis B et véhiculé</li>
+                        </ul>
                     </div>
 
                     <svg class="topo" viewBox="0 0 400 340" role="img" aria-label="Schéma réseau : Nassim relié aux systèmes, aux réseaux et au web">
@@ -351,12 +405,239 @@
                 <h2>Qui suis-je ?</h2>
                 <dl class="facts">
                     <dt>Identité</dt>
-                    <dd>Nassim Ltifi, étudiant en Services Informatiques aux Organisations.</dd>
+                    <dd>Nassim Ltifi, 20 ans, étudiant en Services Informatiques aux Organisations.</dd>
                     <dt>Parcours</dt>
                     <dd>Passionné par la technologie, je développe mes compétences en administration système et réseau.</dd>
                     <dt>Actualité</dt>
                     <dd>En formation initiale, je réalise divers projets techniques pour valider mes compétences E5.</dd>
+                    <dt>Objectif</dt>
+                    <dd>Trouver un stage de 5 semaines, du 11 janvier au 12 février 2027, pour mettre en pratique l'administration de serveurs, de réseaux et le support aux utilisateurs.</dd>
                 </dl>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3>Langues</h3>
+                        <ul class="plain">
+                            <li><span>Français</span><span class="muted">langue maternelle</span></li>
+                            <li><span>Arabe</span><span class="muted">bilingue</span></li>
+                            <li><span>Anglais</span><span class="muted">B2</span></li>
+                            <li><span>Espagnol</span><span class="muted">B2</span></li>
+                        </ul>
+                    </div>
+                    <div class="about-card">
+                        <h3>Qualités</h3>
+                        <ul class="chips">
+                            <li>Travail en équipe</li><li>Communication</li><li>Écoute active</li><li>Adaptabilité</li><li>Initiative</li><li>Fiabilité</li><li>Ponctualité</li>
+                        </ul>
+                    </div>
+                    <div class="about-card">
+                        <h3>Centres d'intérêt</h3>
+                        <ul class="plain">
+                            <li><span>Football en club</span><span class="muted">13 ans, Genève</span></li>
+                            <li><span>Boxe en club</span><span class="muted">6 ans, Annemasse</span></li>
+                            <li><span>Projets perso</span><span class="muted">serveurs, VM, web</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="parcours">
+                <h2>Mon parcours</h2>
+                <ol class="timeline">
+                    <li>
+                        <time>2025 – 2027</time>
+                        <div>
+                            <h3>BTS Services Informatiques aux Organisations, option SISR</h3>
+                            <p class="muted">Lycée Saint-Michel, Annecy</p>
+                            <p>Administration des systèmes et des réseaux, cybersécurité, support aux utilisateurs. Projets en équipe autour d'infrastructures complètes.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <time>Juin 2025</time>
+                        <div>
+                            <h3>Baccalauréat STMG (Sciences et Technologies du Management et de la Gestion)</h3>
+                            <p class="muted">Lycée Sainte-Famille, La Roche-sur-Foron</p>
+                        </div>
+                    </li>
+                    <li>
+                        <time>Juin 2021</time>
+                        <div>
+                            <h3>Diplôme National du Brevet</h3>
+                            <p class="muted">Collège Sainte-Marie, La Roche-sur-Foron</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="competences">
+                <h2>Mes compétences</h2>
+                <div class="skills">
+                    <div class="skill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                        <h3>Systèmes &amp; OS</h3>
+                        <p>Windows 10/11, Windows Server, Linux (Debian, Ubuntu).</p>
+                        <ul class="chips"><li>Windows Server 2022</li><li>Active Directory</li><li>GPO</li><li>DNS / DHCP</li><li>Ubuntu Server</li><li>Ligne de commande Linux</li><li>Droits et partages</li></ul>
+                    </div>
+                    <div class="skill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/></svg>
+                        <h3>Réseaux &amp; sécurité</h3>
+                        <p>Cisco Packet Tracer, adressage IP, configuration de switchs et routeurs.</p>
+                        <ul class="chips"><li>Modèle OSI</li><li>VLAN</li><li>Routage</li><li>Pare-feu OPNsense</li><li>FortiGate</li><li>DMZ</li><li>Wireshark</li><li>Suricata</li></ul>
+                    </div>
+                    <div class="skill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>
+                        <h3>Services &amp; virtualisation</h3>
+                        <p>Déploiement, supervision et sauvegarde des services d'une entreprise.</p>
+                        <ul class="chips"><li>VMware ESXi</li><li>Machines virtuelles</li><li>GLPI</li><li>Zabbix</li><li>Samba</li><li>Nextcloud</li><li>Sauvegardes automatiques</li></ul>
+                    </div>
+                    <div class="skill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+                        <h3>Outils &amp; Langages</h3>
+                        <p>Visual Studio Code, HTML, CSS, PHP, SQL.</p>
+                        <ul class="chips"><li>Serveur LAMP</li><li>Apache</li><li>MySQL</li><li>PHP</li><li>HTML / CSS</li><li>Git / GitHub</li></ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="realisations">
+                <h2>Mes réalisations</h2>
+                <div class="projects">
+                    <article class="project project-featured">
+                        <div>
+                            <span class="tag">Atelier professionnel SIO2 · 2026</span>
+                            <span class="tag">Projet en équipe</span>
+                            <h3>Infrastructure Eco-Mobil</h3>
+                            <p>Projet réalisé en équipe. Conception et déploiement de l'infrastructure informatique d'Eco-Mobil, une entreprise de location de véhicules électriques, sur trois sites reliés entre eux : le siège de Bron, l'agence de Lyon et une ferme de serveurs virtualisée.</p>
+                            <ul class="eco-points">
+                                <li><strong>Réseau et sécurité :</strong> pare-feu FortiGate et OPNsense, 7 VLAN par service, DMZ pour le site de réservation, détection d'intrusion avec Suricata.</li>
+                                <li><strong>Systèmes :</strong> Windows Server 2022 (Active Directory, DNS, DHCP, GPO de mots de passe ANSSI), serveurs Ubuntu sur VMware ESXi.</li>
+                                <li><strong>Services :</strong> GLPI (inventaire automatique et tickets), serveur de fichiers Samba, Nextcloud, supervision Zabbix, sauvegardes automatiques.</li>
+                                <li><strong>Ma part :</strong> pare-feu OPNsense, GLPI, base de données MySQL, sauvegardes automatiques, serveur web et poste client du site de Lyon.</li>
+                                <li><strong>Méthode :</strong> cahier des charges, PV de recette avec tests de chaque besoin, documentation technique et utilisateur.</li>
+                            </ul>
+                            <ul class="chips" aria-label="Technologies utilisées">
+                                <li>FortiGate</li><li>OPNsense</li><li>VLAN</li><li>Active Directory</li><li>VMware ESXi</li><li>GLPI</li><li>Zabbix</li><li>Suricata</li><li>Samba</li><li>Nextcloud</li><li>Wireshark</li>
+                            </ul>
+                            <div class="project-actions">
+                                <a href="portfolio-eco-mobil/Dossier_Eco-Mobil.pdf" class="btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Dossier complet (PDF, 223 p.)</a>
+                                <a href="portfolio-eco-mobil/Cahier_des_charges_Eco-Mobil.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Cahier des charges et PV de recette (PDF)</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project project-wide">
+                        <div>
+                            <span class="tag">Stage</span>
+                            <span class="tag">Développement web</span>
+                            <h3>Stagely, application de gestion des stages</h3>
+                            <p>Développement d'une application complète de gestion des dossiers de stage des étudiants nommée « Stagely », réalisée pendant mon stage au lycée Saint-Michel d'Annecy.</p>
+                            <ul class="eco-points">
+                                <li><strong>Sécurité :</strong> authentification sécurisée et système de permissions par rôle.</li>
+                                <li><strong>Gain de temps :</strong> import des étudiants en masse par fichier CSV et notifications par e-mail automatiques.</li>
+                                <li><strong>Mise en production :</strong> déploiement sur un serveur Ubuntu (LAMP), accessible sur le réseau interne.</li>
+                            </ul>
+                            <ul class="chips"><li>PHP</li><li>MySQL</li><li>Ubuntu</li><li>Apache</li><li>CSV</li></ul>
+                        </div>
+                    </article>
+                    <div class="projects-grid">
+                        <article class="project">
+                            <div>
+                                <span class="tag">Atelier professionnel</span>
+                                <h3>Projet d'Atelier (AP)</h3>
+                                <p>Mise en place d'une infrastructure réseau client-serveur.</p>
+                            </div>
+                            <a href="tp_architecture_client_serveur.pdf" class="btn btn-ghost" target="_blank" rel="noopener">En savoir plus</a>
+                        </article>
+                        <article class="project">
+                            <div>
+                                <span class="tag">Projet personnel</span>
+                                <h3>Infrastructure Windows Server 2022</h3>
+                                <p>Mise en place d'un réseau d'entreprise sous Windows Server 2022, et installation de Linux sur machine virtuelle pour m'entraîner à l'administration.</p>
+                            </div>
+                        </article>
+                        <article class="project">
+                            <div>
+                                <span class="tag">Projet personnel</span>
+                                <h3>Plateforme web</h3>
+                                <p>Création et monétisation d'une plateforme web, de la conception à la mise en ligne.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experiences">
+                <h2>Mes expériences</h2>
+                <ol class="timeline">
+                    <li>
+                        <time>Stage</time>
+                        <div>
+                            <h3>Développeur web, stage BTS SIO</h3>
+                            <p class="muted">Lycée privé Saint-Michel, Annecy</p>
+                            <p>Développement de Stagely (PHP, MySQL) : authentification, rôles, import CSV, e-mails automatiques et déploiement sur un serveur Ubuntu du réseau interne.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <time>Emploi</time>
+                        <div>
+                            <h3>Agent d'accueil</h3>
+                            <p class="muted">Centre aquatique Château Bleu</p>
+                            <p>Accueil, renseignement et orientation des usagers ; inscriptions, réservations et encaissements ; gestion des réclamations et application du règlement intérieur.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <time>Emploi</time>
+                        <div>
+                            <h3>Employé de cafétéria</h3>
+                            <p class="muted">Centre Hospitalier Alpes Léman</p>
+                            <p>Accueil du personnel, des patients et des visiteurs, service et encaissements, gestion du stock et réapprovisionnement en temps réel.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <time>Emploi</time>
+                        <div>
+                            <h3>Technicien vitrage automobile</h3>
+                            <p class="muted">Société Glasseo</p>
+                            <p>Remplacement de vitrages en binôme avec un technicien confirmé, dans le respect des normes de sécurité.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <time>Emploi</time>
+                        <div>
+                            <h3>Préparateur</h3>
+                            <p class="muted">Pizza Perrine</p>
+                            <p>Préparation, respect des normes d'hygiène et gestion des commandes pendant les heures de pointe.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <time>Bénévolat</time>
+                        <div>
+                            <h3>Assistant coach</h3>
+                            <p class="muted">Club de football, La Roche-sur-Foron</p>
+                            <p>Encadrement des entraînements des jeunes, préparation du matériel et organisation des matchs.</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="veille">
+                <h2>Veille technologique</h2>
+                <p class="section-intro">Mon thème de veille : la cybersécurité et la protection des systèmes d'information des organisations.</p>
+                <article class="watch">
+                    <time datetime="2026-08">Août 2026</time>
+                    <div>
+                        <h3>Ransomwares : 2026 dépasse déjà toute l'année 2025</h3>
+                        <p>Au 20 août 2026, 181 attaques par ransomware étaient déjà revendiquées en France, contre 176 sur toute l'année 2025. Deux groupes, Qilin et The Gentlemen, représentent presque 40 % des attaques. Les pirates s'attaquent désormais d'abord aux sauvegardes, ce qui remet en question la seule règle du 3-2-1.</p>
+                        <p><strong>Ce que j'en retiens pour un technicien SISR :</strong> sauvegardes immuables, une copie déconnectée du réseau, des comptes dédiés avec authentification renforcée, des alertes en cas de suppression massive et des tests de restauration réguliers.</p>
+                        <a href="https://www.zataz.com/ransomware-avec-181-victimes-2026-depasse-deja-toute-lannee-2025/" target="_blank" rel="noopener">Lire l'article (ZATAZ)</a>
+                    </div>
+                </article>
+                <article class="watch">
+                    <time datetime="2026-01-22">22 Janvier 2026</time>
+                    <div>
+                        <h3>Cyberattaque de la DGFiP</h3>
+                        <p>En août 2026, la Direction générale des finances publiques (DGFiP) a révélé le vol de données concernant 678 000 particuliers et entreprises. L'intrusion, survenue fin juin, n'avait pas été détectée immédiatement, ce qui illustre un enjeu clé en cybersécurité : le délai entre la compromission et sa détection.</p>
+                        <a href="https://www.solutions-numeriques.com/?p=249581" target="_blank" rel="noopener">Lire l'article</a>
+                    </div>
+                </article>
             </section>
 
             <section id="cv">
@@ -383,59 +664,6 @@
                 </div>
             </section>
 
-            <section id="competences">
-                <h2>Mes compétences</h2>
-                <div class="skills">
-                    <div class="skill">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
-                        <h3>Outils &amp; Langages</h3>
-                        <p>Visual Studio Code, HTML, CSS, PHP, SQL.</p>
-                    </div>
-                    <div class="skill">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-                        <h3>Systèmes &amp; OS</h3>
-                        <p>Windows 10/11, Windows Server, Linux (Debian, Ubuntu).</p>
-                    </div>
-                    <div class="skill">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/></svg>
-                        <h3>Réseaux</h3>
-                        <p>Cisco Packet Tracer, adressage IP, configuration de switchs et routeurs.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section id="realisations">
-                <h2>Mes réalisations</h2>
-                <div class="projects">
-                    <article class="project">
-                        <div>
-                            <span class="tag">Atelier professionnel</span>
-                            <h3>Projet d'Atelier (AP)</h3>
-                            <p>Mise en place d'une infrastructure réseau client-serveur.</p>
-                        </div>
-                        <a href="tp_architecture_client_serveur.pdf" class="btn btn-ghost" target="_blank" rel="noopener">En savoir plus</a>
-                    </article>
-                    <article class="project">
-                        <div>
-                            <span class="tag">Stage</span>
-                            <h3>Stage Professionnel</h3>
-                            <p>Développement d'une application complète de gestion des dossiers de stage des étudiants nommée « Stagely ».</p>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <section id="veille">
-                <h2>Veille technologique</h2>
-                <article class="watch">
-                    <time datetime="2026-01-22">22 Janvier 2026</time>
-                    <div>
-                        <h3>Cyberattaque de la DGFiP</h3>
-                        <p>En août 2026, la Direction générale des finances publiques (DGFiP) a révélé le vol de données concernant 678 000 particuliers et entreprises. L'intrusion, survenue fin juin, n'avait pas été détectée immédiatement, ce qui illustre un enjeu clé en cybersécurité : le délai entre la compromission et sa détection.</p>
-                        <a href="https://www.solutions-numeriques.com/?p=249581" target="_blank" rel="noopener">Lire l'article</a>
-                    </div>
-                </article>
-            </section>
 
             <section id="contact">
                 <h2>Contact</h2>
